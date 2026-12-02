@@ -1,4 +1,4 @@
-name: Android CI
+name: Q2 Android CI
 
 on:
   push:
@@ -17,17 +17,17 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+          java-version: '25'
       - name: Run unit tests
+        working-directory: Q2
         run: ./gradlew testDebugUnitTest
       - name: Build debug APK
+        working-directory: Q2
         run: ./gradlew assembleDebug
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: q2-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: Q2/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
