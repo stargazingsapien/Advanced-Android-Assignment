@@ -1,0 +1,13 @@
+# Android Studio and Gradle local state
+.gradle/
+**/build/
+**/local.properties
+**/.idea/
+**/captures/
+**/.externalNativeBuild/
+**/.cxx/
+
+# Private release signing material
+**/signing.properties
+**/*.jks
+**/*.keystore
